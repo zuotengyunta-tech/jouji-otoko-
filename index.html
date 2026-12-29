@@ -182,13 +182,13 @@
     /* 動画をブラウザーの表示領域内で最大化（ブラウザーのアドレスバーは隠さない） */
     #player-area.player-maximized {
       position: fixed;
-      inset: 10px;
+      inset: 0;
       width: auto !important;
       height: auto !important;
       max-width: none;
       min-width: 0;
       z-index: 10000;
-      border-radius: 10px;
+      border-radius: 0;
       background: #000;
     }
 
@@ -522,7 +522,9 @@
       font-size: 13px;
       color: #aaa;
     }
-  </style>
+    #player-area #fill-btn, #player-area #maximizePlayerBtn, body #restorePlayerBtn { top: auto; bottom: 70px; right: 12px; width: 48px; height: 48px; padding: 0; border-radius: 50%; font-size: 26px; line-height: 48px; text-align: center; background: rgba(0,0,0,.7); }
+  #player-area #fill-btn, #player-area #maximizePlayerBtn { position: absolute; z-index: 10020; }
+</style>
 </head>
 
 <body>
@@ -577,7 +579,7 @@
     <div id="player-area">
 
       <div id="player"></div>
-      <button id="maximizePlayerBtn" type="button">画面いっぱいに拡大</button>
+      <button id="maximizePlayerBtn" type="button" aria-label="画面いっぱいに拡大" title="画面いっぱいに拡大">⤢</button>
       <div id="player-horizontal-handle"></div>
 
       <div id="vertical-resize-bar"></div>
@@ -636,7 +638,7 @@
   </div>
 
 
-  <button id="restorePlayerBtn" type="button">元のサイズに戻す（Esc）</button>
+  <button id="restorePlayerBtn" type="button" aria-label="元のサイズに戻す" title="元のサイズに戻す（Esc）">✕</button>
 
   <!-- ==================== 固定ボタン ==================== -->
 
@@ -1349,8 +1351,8 @@
     player.innerHTML =
       `
         <iframe
-          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1"
-          allow="autoplay; encrypted-media"
+          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&hl=ja&cc_load_policy=1&cc_lang_pref=ja"
+          allow="autoplay; encrypted-media; fullscreen"
           allowfullscreen
         ></iframe>
       `;
