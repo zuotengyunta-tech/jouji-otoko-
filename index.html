@@ -179,6 +179,127 @@
       background: #ff0000;
     }
 
+    /* 動画をブラウザーの表示領域内で最大化（ブラウザーのアドレスバーは隠さない） */
+    #player-area.player-maximized {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      z-index: 10000 !important;
+      border-radius: 0 !important;
+      background: #000 !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+    }
+
+    body.player-maximized #main {
+      display: block;
+    }
+
+    body.player-maximized #thumbnail-area,
+    body.player-maximized #resize-bar,
+    body.player-maximized #toggle-container,
+    body.player-maximized .fixed-buttons {
+      display: none !important;
+    }
+
+    body.player-maximized #player {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+    }
+
+    body.player-maximized #player iframe {
+      position: absolute !important;
+      inset: 0 !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+    }
+
+    /* rの住人ピエロ：映像を覆い、音声再生用の表示に切り替える */
+    #player-area.audio-only-mode #audio-only-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10010;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      box-sizing: border-box;
+      color: #fff;
+      text-align: center;
+      background: #111;
+    }
+
+    #audio-only-overlay .audio-only-title {
+      font-size: clamp(18px, 3vw, 30px);
+      font-weight: bold;
+    }
+
+    #audio-only-overlay .audio-only-note {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    #audio-only-overlay button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 28px;
+      color: #fff;
+      background: #e00000;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #maximizePlayerBtn,
+    #restorePlayerBtn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10020;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #fff;
+      background: rgba(0,0,0,0.78);
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #maximizePlayerBtn:hover,
+    #restorePlayerBtn:hover {
+      background: #e00000;
+    }
+
+    #restorePlayerBtn {
+      position: fixed;
+      display: none;
+    }
+
+    body.player-maximized #restorePlayerBtn {
+      display: block;
+    }
+
+    body.player-maximized #vertical-resize-bar,
+    body.player-maximized #player-horizontal-handle {
+      display: none;
+    }
+
     /* ==================== 動画エリア ==================== */
 
     #thumbnail-area {
@@ -458,162 +579,95 @@
       font-size: 13px;
       color: #aaa;
     }
-  
-    /* プレイヤー最大化 */
-    #player-area.player-maximized {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      height: 100dvh !important;
-      max-width: none !important;
-      min-width: 0 !important;
-      z-index: 10000 !important;
-      margin: 0 !important;
-      border-radius: 0 !important;
-      background: #000 !important;
-      overflow: hidden !important;
-    }
-    body.player-maximized { padding: 0 !important; overflow: hidden !important; }
-    body.player-maximized #main { display: block !important; width: 100% !important; max-width: none !important; }
-    body.player-maximized #thumbnail-area,
-    body.player-maximized #resize-bar,
-    body.player-maximized #toggle-container,
-    body.player-maximized .fixed-buttons,
-    body.player-maximized #player-horizontal-handle,
-    body.player-maximized #vertical-resize-bar { display: none !important; }
-    body.player-maximized #player,
-    body.player-maximized #player iframe {
-      position: absolute !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      min-width: 0 !important;
-      min-height: 0 !important;
-      border: 0 !important;
-    }
-    #maximizePlayerBtn, #restorePlayerBtn {
-      position: absolute;
-      z-index: 10020;
-      top: 12px;
-      right: 12px;
-      border: 0;
-      border-radius: 50%;
-      width: 48px;
-      height: 48px;
-      color: #fff;
-      background: rgba(0,0,0,.72);
-      font-size: 25px;
-      cursor: pointer;
-    }
-    #restorePlayerBtn { position: fixed; display: none; }
-    body.player-maximized #restorePlayerBtn { display: block; }
-    #player-area.audio-only-mode #audio-only-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 10010;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 24px;
-      box-sizing: border-box;
-      color: #fff;
-      text-align: center;
-      background: #111;
-    }
-    #audio-only-overlay button {
-      border: 0;
-      border-radius: 999px;
-      padding: 12px 26px;
-      color: #fff;
-      background: #d00;
-      font-size: 16px;
-      cursor: pointer;
-    }
+    #player-area #fill-btn, #player-area #maximizePlayerBtn, body #restorePlayerBtn { top: auto; bottom: 70px; right: 12px; width: 48px; height: 48px; padding: 0; border-radius: 50%; font-size: 26px; line-height: 48px; text-align: center; background: rgba(0,0,0,.7); }
+  #player-area #fill-btn, #player-area #maximizePlayerBtn { position: absolute; z-index: 10020; }
 
-  
-    /* ===== 最大化表示の安定化 ===== */
-    #player-area.player-maximized {
-      position: fixed !important;
-      inset: 0 !important;
-      box-sizing: border-box !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      height: 100dvh !important;
-      max-width: none !important;
-      min-width: 0 !important;
-      max-height: none !important;
-      min-height: 0 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      background: #000 !important;
-      overflow: hidden !important;
-      z-index: 2147483000 !important;
+    /* ===== 最大化表示の最終修正 ===== */
+    html, body {
+      min-height: 0;
     }
 
     body.player-maximized {
       display: block !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      height: 100dvh !important;
-      padding: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100vh !important;
+      min-height: 100dvh !important;
       margin: 0 !important;
+      padding: 0 !important;
       overflow: hidden !important;
     }
 
     body.player-maximized #main {
       display: block !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      height: 100dvh !important;
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
       max-width: none !important;
       margin: 0 !important;
       padding: 0 !important;
     }
 
-    body.player-maximized #player-area #player {
-      position: absolute !important;
+    body.player-maximized #player-area,
+    body.player-maximized #player-area.player-maximized {
+      position: fixed !important;
       inset: 0 !important;
       display: block !important;
-      width: 100% !important;
-      height: 100% !important;
+      box-sizing: border-box !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
       min-width: 0 !important;
       min-height: 0 !important;
       max-width: none !important;
       max-height: none !important;
       margin: 0 !important;
       padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      z-index: 2147483000 !important;
       overflow: hidden !important;
+      background: #000 !important;
     }
 
+    body.player-maximized #player-area #player,
     body.player-maximized #player-area #player iframe {
       position: absolute !important;
       inset: 0 !important;
       display: block !important;
+      box-sizing: border-box !important;
       width: 100% !important;
       height: 100% !important;
       min-width: 0 !important;
       min-height: 0 !important;
       max-width: none !important;
       max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
       border: 0 !important;
     }
 
     body.player-maximized #restorePlayerBtn {
       position: fixed !important;
-      top: 16px !important;
-      right: 16px !important;
-      bottom: auto !important;
+      top: auto !important;
+      right: 18px !important;
+      bottom: 18px !important;
       left: auto !important;
-      z-index: 2147483001 !important;
+      z-index: 2147483647 !important;
+      display: block !important;
+    }
+
+    body.player-maximized #thumbnail-area,
+    body.player-maximized #resize-bar,
+    body.player-maximized #toggle-container,
+    body.player-maximized .fixed-buttons,
+    body.player-maximized #player-horizontal-handle,
+    body.player-maximized #vertical-resize-bar {
+      display: none !important;
     }
 
   </style>
-<script type="text/javascript" nonce="25b9cea0bb624beeb6916a94db0" src="//local.adguard.org?ts=1798589776692&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000004398920983bc794c23c82720%26fn%3D%25E3%2581%258A%25E3%2581%2599%25E3%2581%2599%25E3%2582%2581%25E3%2583%2581%25E3%2583%25A3%25E3%2583%25B3%25E3%2583%258D%25E3%2583%25AB%25E9%259B%2586_%25E6%258B%25A1%25E5%25A4%25A7%25E8%25A1%25A8%25E7%25A4%25BA%25E4%25BF%25AE%25E6%25AD%25A3%25E7%2589%2588%25281%2529.html%26cd%3Dattachment%26ts%3D499610%26p%3Dfs%26cid%3D1%26sig%3Dc66e6ee21bac5455de7d49f6ed37e99667767191218f0c4347a469fd21d57d06%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="25b9cea0bb624beeb6916a94db0" src="//local.adguard.org?ts=1798589776692&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;ust=Y2hhdGdwdC5jb20AEp8CkXGVlfiBy2ux9BBAoz8fA77jkjqpWnXDIW9G2hE.jX704XBsRS2CVOICFBlxog&amp;type=user-script"></script><script type="text/javascript" nonce="25b9cea0bb624beeb6916a94db0" src="//local.adguard.org?ts=1798589776692&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000b2ec9211a80a8ff59699b4f7%26ts%3D499608%26p%3Dfs%26cid%3D1%26sig%3D3029c2be8d2013f43ec8ffded2c3add7d904f364c599f97237e3dc2368d13121%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="25b9cea0bb624beeb6916a94db0" src="//local.adguard.org?ts=1798589776692&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;ust=Y2hhdGdwdC5jb20AEp8CkXGVlfiBy2ux9BBAoz8fA77jkjqpWnXDIW9G2hE.jX704XBsRS2CVOICFBlxog&amp;type=user-script"></script></head>
+<script type="text/javascript" nonce="25b9cea0bb624beeb6916a94db0" src="//local.adguard.org?ts=1798589776692&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000d52492098a9dcff5c0dd44a1%26fn%3D%25E3%2581%258A%25E3%2581%2599%25E3%2581%2599%25E3%2582%2581%25E3%2583%2581%25E3%2583%25A3%25E3%2583%25B3%25E3%2583%258D%25E3%2583%25AB%25E9%259B%2586_%25E6%258B%25A1%25E5%25A4%25A7%25E8%25A1%25A8%25E7%25A4%25BA%25E4%25BF%25AE%25E6%25AD%25A3%25E7%2589%2588.html%26cd%3Dattachment%26ts%3D499610%26p%3Dfs%26cid%3D1%26sig%3D4fc77daf4e191f4129efc5ae2aba99049dc35628beb58edae4fa12ea5670e609%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="25b9cea0bb624beeb6916a94db0" src="//local.adguard.org?ts=1798589776692&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;ust=Y2hhdGdwdC5jb20AEp8CkXGVlfiBy2ux9BBAoz8fA77jkjqpWnXDIW9G2hE.jX704XBsRS2CVOICFBlxog&amp;type=user-script"></script><script type="text/javascript" nonce="25b9cea0bb624beeb6916a94db0" src="//local.adguard.org?ts=1798589776692&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000bbb0920b82d3c39eeb5977b4%26fn%3D%25E3%2581%258A%25E3%2581%2599%25E3%2581%2599%25E3%2582%2581%25E3%2583%2581%25E3%2583%25A3%25E3%2583%25B3%25E3%2583%258D%25E3%2583%25AB%25E9%259B%2586_%25E8%25BF%25BD%25E5%258A%25A0%25E3%2583%2597%25E3%2583%25AC%25E3%2582%25A4%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%2588%25E5%2589%258A%25E9%2599%25A4_%25E3%2583%2594%25E3%2582%25A8%25E3%2583%25AD%25E9%259F%25B3%25E5%25A3%25B0%25E3%2581%25AE%25E3%2581%25BF_%25E6%258B%25A1%25E5%25A4%25A7%25E4%25BF%25AE%25E6%25AD%25A3%25E7%2589%2588.html%26cd%3Dattachment%26ts%3D499608%26p%3Dfs%26cid%3D1%26sig%3D78aba6304289e3b348fb54c40a0875c7192dcfc91240042b10554a9ee075ae4a%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="25b9cea0bb624beeb6916a94db0" src="//local.adguard.org?ts=1798589776692&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;ust=Y2hhdGdwdC5jb20AEp8CkXGVlfiBy2ux9BBAoz8fA77jkjqpWnXDIW9G2hE.jX704XBsRS2CVOICFBlxog&amp;type=user-script"></script></head>
 
 <body>
 
@@ -667,8 +721,7 @@
     <div id="player-area">
 
       <div id="player"></div>
-      <button id="maximizePlayerBtn" type="button" title="画面いっぱいに拡大" aria-label="画面いっぱいに拡大">⤢</button>
-
+      <button id="maximizePlayerBtn" type="button" aria-label="画面いっぱいに拡大" title="画面いっぱいに拡大">⤢</button>
       <div id="player-horizontal-handle"></div>
 
       <div id="vertical-resize-bar"></div>
@@ -727,7 +780,7 @@
   </div>
 
 
-  <button id="restorePlayerBtn" type="button" title="元のサイズに戻す（Esc）" aria-label="元のサイズに戻す">✕</button>
+  <button id="restorePlayerBtn" type="button" aria-label="元のサイズに戻す" title="元のサイズに戻す（Esc）">✕</button>
 
   <!-- ==================== 固定ボタン ==================== -->
 
@@ -756,15 +809,7 @@
 
   const playlists = [
 
-    {
-      name: "Fラン大学就職チャンネル",
-      id: "UUqRV_ZIQhVKfxG1_WkNiRbg"
-    },
-
-    {
-      name: "トレトレチャンネル",
-      id: "UUmD3ZX3hXhihuzVRVe5o27g"
-    },
+    // 既存チャンネル（指定された除外対象は削除）
 
     {
       name: "rの住人ピエロ【哲学】",
@@ -787,33 +832,37 @@
     },
 
     {
-      name: "パイモン大好きおじさん",
-      id: "UUo47CdDdWB1sCtShp3KTZMQ"
-    },
-
-    {
-      name: "気ままに宗教史",
-      id: "UUDWGVmCE8WWWjM53QTe5vGA"
-    },
-
-    {
       name: "とうけい",
       id: "UU6I4vtYv0c4KkGbzZHZxBsg"
     },
 
     {
-      name: "さくらい",
-      id: "UU5CTV3JSdrlo5Pa42QkK8SA"
+      name: "男磨きジョージ",
+      id: "UUM4qOCYKzBbuK1qK3YW9Fvg"
+    },
+
+    // 海外の自己規律・習慣形成・集中力チャンネル
+
+    {
+      name: "Dan Koe",
+      id: "UUWXYDYv5STLk-zoxMP2I1Lw"
     },
 
     {
-      name: "かか",
-      id: "UU1KM0FPG8NvCWKRZURZZEfQ"
+      name: "Escaping Ordinary",
+      id: "UUcf1t1tH-Pp5bmu4hbAytwA"
     },
 
-    // 今回追加したプレイリスト
+    {
+      name: "Better Ideas",
+      id: "UUtUId5WFnN82GdDy7DgaQ7w"
+    },
 
-    // 新しく指定された再生リスト（一覧の末尾に追加）
+    {
+      name: "The Art of Improvement",
+      id: "UUtYzVCmNxrshH4_bPO_-Y-A"
+    },
+
     {
       name: "指定プレイリスト（PLZMw-i2luM48）",
       id: "PLZMw-i2luM48"
@@ -1434,73 +1483,63 @@
     videoItemElement
   ) {
 
-    const isAudioOnly = String(title || "").includes("rの住人ピエロ");
+    const isAudioOnly =
+      String(title || "").includes("rの住人ピエロ");
+
     playerArea.classList.toggle("audio-only-mode", isAudioOnly);
 
     player.innerHTML =
       `
         <iframe
           id="youtubePlayerFrame"
-          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&enablejsapi=1"
-          allow="autoplay; encrypted-media"
+          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&hl=ja&cc_load_policy=1&cc_lang_pref=ja&enablejsapi=1"
+          allow="autoplay; encrypted-media; fullscreen"
           allowfullscreen
         ></iframe>
       `;
 
-
-
-    const previousOverlay = document.getElementById("audio-only-overlay");
-    if (previousOverlay) previousOverlay.remove();
+    const oldOverlay = document.getElementById("audio-only-overlay");
+    if (oldOverlay) oldOverlay.remove();
 
     if (isAudioOnly) {
       const overlay = document.createElement("div");
       overlay.id = "audio-only-overlay";
       overlay.innerHTML = `
-        <div style="font-size:24px;font-weight:bold">rの住人ピエロ｜音声再生</div>
-        <div style="color:#bbb">映像を表示せず、音声だけを聴くモードです。</div>
+        <div class="audio-only-title">rの住人ピエロ｜音声再生</div>
+        <div class="audio-only-note">映像を表示せず、音声だけを聴くモードです。</div>
         <button type="button" id="audioOnlyToggleBtn">一時停止</button>
       `;
       playerArea.appendChild(overlay);
-      let paused = false;
-      overlay.querySelector("#audioOnlyToggleBtn").addEventListener("click", () => {
+
+      let isPaused = false;
+      const toggleButton = overlay.querySelector("#audioOnlyToggleBtn");
+      toggleButton.addEventListener("click", () => {
         const frame = document.getElementById("youtubePlayerFrame");
         if (!frame) return;
+        const command = isPaused ? "playVideo" : "pauseVideo";
         frame.contentWindow.postMessage(JSON.stringify({
           event: "command",
-          func: paused ? "playVideo" : "pauseVideo",
+          func: command,
           args: []
         }), "*");
-        paused = !paused;
-        overlay.querySelector("#audioOnlyToggleBtn").textContent = paused ? "再生" : "一時停止";
+        isPaused = !isPaused;
+        toggleButton.textContent = isPaused ? "再生" : "一時停止";
       });
     }
 
     if (currentActive) {
-
-      currentActive.classList.remove(
-        "active"
-      );
-
+      currentActive.classList.remove("active");
     }
 
-
-    videoItemElement.classList.add(
-      "active"
-    );
-
-
-    currentActive =
-      videoItemElement;
-
+    videoItemElement.classList.add("active");
+    currentActive = videoItemElement;
 
     saveHistory({
-
       id: videoId,
-
       title
-
     });
   }
+
 
 
   function copyLink(videoId) {
@@ -2937,18 +2976,24 @@
   // 固定ボタン
   // =========================================================
 
-  jumpBtn.addEventListener(
-    "click",
-    () =>
-      currentActive &&
-      currentActive.scrollIntoView({
+  // 再生中の動画へ戻る：ページ全体ではなく、右側の一覧だけをスクロールする
+  function scrollActiveIntoView() {
+    if (!currentActive) return;
 
-        behavior: "smooth",
+    const wrapperRect = videosWrapper.getBoundingClientRect();
+    const itemRect = currentActive.getBoundingClientRect();
+    const targetTop =
+      videosWrapper.scrollTop +
+      (itemRect.top - wrapperRect.top) -
+      (videosWrapper.clientHeight - currentActive.offsetHeight) / 2;
 
-        block: "center"
+    videosWrapper.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: "smooth"
+    });
+  }
 
-      })
-  );
+  jumpBtn.addEventListener("click", scrollActiveIntoView);
 
 
   topBtn.addEventListener(
@@ -3000,40 +3045,78 @@
     );
 
 
+  // =========================================================
+  // プレイヤー最大化（ブラウザーのアドレスバーは維持）
+  // =========================================================
 
-  // プレイヤー最大化・復元
   const maximizePlayerBtn = document.getElementById("maximizePlayerBtn");
   const restorePlayerBtn = document.getElementById("restorePlayerBtn");
-  function setPlayerMaximized(enabled) {
-    document.body.classList.toggle("player-maximized", enabled);
-    playerArea.classList.toggle("player-maximized", enabled);
-    maximizePlayerBtn.style.display = enabled ? "none" : "block";
+  const playerArea = document.getElementById("player-area");
 
-    // 最大化・復元後にプレイヤーとiframeの寸法を再適用
-    const fitPlayer = () => {
-      if (!enabled) return;
-      player.style.setProperty("position", "absolute", "important");
-      player.style.setProperty("inset", "0", "important");
-      player.style.setProperty("width", "100%", "important");
-      player.style.setProperty("height", "100%", "important");
+  function setPlayerMaximized(maximized) {
+    document.body.classList.toggle("player-maximized", maximized);
+    playerArea.classList.toggle("player-maximized", maximized);
+    maximizePlayerBtn.style.display = maximized ? "none" : "block";
 
-      const frame = player.querySelector("iframe");
-      if (frame) {
-        frame.style.setProperty("width", "100%", "important");
-        frame.style.setProperty("height", "100%", "important");
-        frame.style.setProperty("max-width", "none", "important");
-        frame.style.setProperty("max-height", "none", "important");
-      }
-    };
+    // CSSの競合やリサイズ後の古い寸法が残らないよう、表示領域を明示します。
+    if (maximized) {
+      playerArea.style.setProperty("position", "fixed", "important");
+      playerArea.style.setProperty("inset", "0", "important");
+      playerArea.style.setProperty("width", "100vw", "important");
+      playerArea.style.setProperty("height", "100dvh", "important");
+      playerArea.style.setProperty("max-width", "none", "important");
+      playerArea.style.setProperty("min-width", "0", "important");
+      playerArea.style.setProperty("z-index", "2147483000", "important");
+      playerArea.style.setProperty("overflow", "hidden", "important");
+    } else {
+      [
+        "position", "inset", "width", "height", "max-width",
+        "min-width", "z-index", "overflow"
+      ].forEach(property => playerArea.style.removeProperty(property));
+    }
 
     requestAnimationFrame(() => {
-      fitPlayer();
-      requestAnimationFrame(fitPlayer);
+      const frame = playerArea.querySelector("iframe");
+      const playerBox = playerArea.querySelector("#player");
+      if (maximized) {
+        if (playerBox) {
+          playerBox.style.setProperty("width", "100%", "important");
+          playerBox.style.setProperty("height", "100%", "important");
+        }
+        if (frame) {
+          frame.style.setProperty("width", "100%", "important");
+          frame.style.setProperty("height", "100%", "important");
+        }
+      } else {
+        if (playerBox) {
+          playerBox.style.removeProperty("width");
+          playerBox.style.removeProperty("height");
+        }
+        if (frame) {
+          frame.style.removeProperty("width");
+          frame.style.removeProperty("height");
+        }
+      }
     });
   }
-  maximizePlayerBtn.addEventListener("click", () => setPlayerMaximized(true));
-  restorePlayerBtn.addEventListener("click", () => setPlayerMaximized(false));
-  document.addEventListener("keydown", e => {
+
+  maximizePlayerBtn.addEventListener("click", () => {
+    setPlayerMaximized(true);
+  });
+
+  restorePlayerBtn.addEventListener("click", () => {
+    setPlayerMaximized(false);
+  });
+
+  window.addEventListener("resize", () => {
+    if (!document.body.classList.contains("player-maximized")) return;
+    requestAnimationFrame(() => {
+      playerArea.style.setProperty("width", "100vw", "important");
+      playerArea.style.setProperty("height", "100dvh", "important");
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && document.body.classList.contains("player-maximized")) {
       setPlayerMaximized(false);
     }
@@ -3080,6 +3163,8 @@
     const startHorizontal =
       e => {
 
+        if (document.body.classList.contains("player-maximized")) return;
+
         isResizingHorizontal =
           true;
 
@@ -3117,6 +3202,8 @@
     verticalResizeBar.addEventListener(
       "mousedown",
       e => {
+
+        if (document.body.classList.contains("player-maximized")) return;
 
         isResizingVertical =
           true;
